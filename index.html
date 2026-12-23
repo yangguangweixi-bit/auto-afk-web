@@ -179,7 +179,7 @@ html[lang=zh] #eyebrow{letter-spacing:.42em;font-size:calc(var(--p) * 1.8)}
  <button id="entry" hidden><img alt=""><span>AFK</span></button>
  <div id="layers"></div>
  <div id="tools">
-   <button id="lang" aria-label="中文 / Bahasa Indonesia"></button>
+   <button id="lang" aria-label="Bahasa Indonesia" hidden></button>
    <button id="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 8h5l6-5v18l-6-5H2z"/><path id="wave" d="M16 8q3.8 4 0 8m3-11q6.2 7 0 14"/></svg></button>
  </div>
  <div id="vip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 6l6 4 5-7 5 7 6-4-3 11H4zm3.5 13h15v2h-15z"/></svg><span></span></div>
@@ -195,7 +195,7 @@ const canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false});
 const audioKeys=Object.keys(media).filter(k=>/^(?:data:audio\/)|\.m4a$/.test(media[k]));
 const PI=Math.PI,TAU=2*PI,clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t;
 let W,H,S,P,small,scale,paused=false;
-let zh=new URLSearchParams(location.search).get('lang')==='zh',mute=false;
+let zh=false,mute=false;
 const L=(id,cn)=>zh?cn:id;
 const art={},soundBank={};
 function resize(){
@@ -1717,7 +1717,7 @@ function pilot(x,y,s,t){
  if(zh){
   ctx.font='900 25px "Microsoft YaHei","PingFang SC",sans-serif';ctx.fillStyle='#93faff';
   ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.shadowColor='#001649';ctx.shadowBlur=4;ctx.fillText('挂机中',-8,5)
+  ctx.shadowColor='#001649';ctx.shadowBlur=4;ctx.fillText(t('InProgress'),-8,5)
  }else paint('g_gj_Sedang AFK',-12,5,116,28);
  for(let i=0;i<3;i++)paint('g_gj_dian',(zh?36:47)+i*9,11,8,8,0,(t*2-i*.37+2)%2>1.46?.25:1);
  ctx.restore()
@@ -1920,8 +1920,7 @@ function init(){
  $('entry').onclick=()=>{initAudio();play('click',.48);openSetup()};
  click(ing.get('Btn_Close'),'hideMarker',()=>{marker=false;updateLayers()},'×');
  click(ing.get('di'),'marker',openSetup,'AFK');
- const text=create('div');text.id='afkLabel';text.textContent='挂机中';ing.get('di').append(text);
- $('lang').onclick=()=>{zh=!zh;ui()};
+ const text=create('div');text.id='afkLabel';text.textContent=t('InProgress');ing.get('di').append(text);
  $('sound').onclick=()=>{mute=!mute;if(!mute)initAudio();if(master)master.gain.value=mute?0:.76;ui()};
  canvas.addEventListener('pointerdown',e=>{
   if(phase==='battle'&&setup.hidden&&e.button===0&&e.isPrimary){const p=localPoint(e);manualAim(p.x,p.y)}
